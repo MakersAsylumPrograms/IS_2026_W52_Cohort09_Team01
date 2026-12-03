@@ -1,5 +1,5 @@
 # MAKER'S ASYLUM INNOVATION SCHOOL
-## Maker's Asylum Innovation School 2026 Week 52 Cohort 09 Team 01
+## 2026 Week 52 Cohort 09 Team 01
 ## STRYK
 
 ### Problem Statement
