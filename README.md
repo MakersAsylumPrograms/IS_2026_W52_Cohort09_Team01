@@ -10,7 +10,6 @@ Cricket players practising batting often lack immediate and measurable feedback 
 
 The project aims to develop a smart device that tracks the point of impact of the ball on the bat and measures the bat swing speed. Using this data, the device will analyse the player's batting performance and provide meaningful feedback and insights to help identify areas for improvement.
 
-Describe what are the contents of each folder - CODE, CAD, Electronics etc
 
 
 ## License
