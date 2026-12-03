@@ -1,8 +1,15 @@
 # MAKER'S ASYLUM INNOVATION SCHOOL
-## YY COHORT
-## NAME OF PROJECT
+## Maker's Asylum Innovation School 2026 Week 52 Cohort 09 Team 01
+## STRYK
 
-Describe the project.
+### Problem Statement
+
+Cricket players practising batting often lack immediate and measurable feedback on their batting technique. They may find it difficult to identify where the ball makes contact with the bat and whether their swing speed is appropriate.
+
+### Project Description (How It Works)
+
+The project aims to develop a smart device that tracks the point of impact of the ball on the bat and measures the bat swing speed. Using this data, the device will analyse the player's batting performance and provide meaningful feedback and insights to help identify areas for improvement.
+
 Describe what are the contents of each folder - CODE, CAD, Electronics etc
 
 
@@ -25,8 +32,9 @@ MIT open source [license](http://opensource.org/licenses/MIT).
 
 ## 📬 Contact/Team
 
-> _List team members and contact emails or GitHub profiles._
-[@anool](https://github.com/Anool)
-> 
->
-> ---
+* [Maker's Asylum](https://github.com/MakersAsylumIndia)
+* [Anool](https://github.com/Anool)
+* [Aaradhya Munot](https://github.com/aaradhya-munot)
+* [Kahaan Jodhani](https://github.com/ASTRALKJ86)
+* [Mulya Mehta](https://github.com/Zyrox-alt)
+* [Siddhant Sanghvi](https://github.com/Siddhant-Sanghvi)

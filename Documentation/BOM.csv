@@ -1,6 +1,22 @@
 ﻿Name of the Material/Component,Quantity,Reference Link,Additional Note
-,,,
-,,,
-,,,
-,,,
-,,,
+ESP32-WROOM-32D,1,https://robu.in/product/esp32-38pin-development-board-wifibluetooth-ultra-low-power-consumption-dual-core/,Controllers with ESP-NOW protocol
+Seeed Studio XIAO ESP32C3,1,https://thinkrobotics.com/products/seeed-studio-xiao-esp32c3,Controllers with ESP-NOW protocol
+Bat,1,,For making the product on (Siddhant to bring)
+Ball,3,,Testing (Mulya to bring)
+"Waveshare 1.69inch LCD Display Module, 240x280, SPI, IPS",1,https://robu.in/product/waveshare-1-69inch-lcd-display-module-240x280-resolution-spi-interface-ips-262k-colors/,To display the information needed
+MPU-6050 Triple-Axis Accelerometer & Gyroscope Module,1,https://robocraze.com/products/mpu-6050-triple-axis-accelerometer-gyroscope-module,To get swing speed
+Square Shaped Force Sensor,8,https://robocraze.com/products/square-shaped-force-sensor,To get the reading on where ball hit
+Cell Holder (5V USB power bank case for 18650),1,https://robu.in/product/18650-battery-5v-usb-aluminium-body-power-bank-case/,To hold the cell which powers all components
+3D Printed Bat Mount,1,,To mount the device on the bat (to be printed during residency)
+Wrist Band,1,,To house the display (to be printed during residency)
+"Resistors (Plusivo assortment kit, 10 ohm to 1 Mohm)",1,https://robu.in/product/plusivo-resistor-assortment-kit-10-%CF%89-to-1-m%CF%89-600pcs/,For the force sensitive resistor circuit (available at MA)
+Double sided tape,3,,To stick stuff (available at MA)
+7Semi LSM6DSV16X 6-Axis IMU Qwiic,1,https://evelta.com/7semi-lsm6dsv16x-6-axis-imu-accelerometer-gyroscope-qwiic/,To get swing speed
+Wires,1,,For making the circuit (available at MA)
+Cables (USB-A to USB-C / USB-C to USB-C),2,,To connect the microcontroller to the computer
+Power Supply (Battery) - ROBO PLUS 423048 1000mAh 3.7V LiPo,1,https://robobazar.in/product/robo-plus-423048-1000mah-3-7v-single-cell/,To power the components (wrist)
+Power Supply (Cell) - 18650 3.7V 1200mAh Li-ion,1,https://robocraze.com/products/3-7v-1200mah-18650-battery,To power the components (bat)
+Micro USB Cable 50cm,1,https://robu.in/product/50-cm-micro-usb-cable/,To program the board
+Jumper wires,1,https://robu.in/product/male-to-female-jumper-wires-40pcs-20cm/,To connect the components (available at MA)
+Perf Board,1,https://robu.in/product/1218-cm-universal-pcb-prototype-board-double-side/,For final assembly (available at MA)
+Breadboard,1,https://robu.in/product/mb102-830-points-solderless-prototype-pcb-breadboard-high-quality/,For testing the circuit (available at MA)

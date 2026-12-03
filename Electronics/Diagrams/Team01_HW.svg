@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="20.0 70.0 1040.0 460.0"><defs><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="arrs" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#000"/></marker></defs><rect x="20.0" y="70.0" width="1040.0" height="460.0" fill="#ffffff"/>
+<rect x="40.0" y="390.0" width="120.0" height="120.0" rx="0.0" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+<rect x="40.0" y="90.0" width="120.0" height="120.0" rx="0.0" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+<rect x="420.0" y="300.0" width="120.0" height="60.0" rx="0.0" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="920.0" y="270.0" width="120.0" height="120.0" rx="0.0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="410.0" y="90.0" width="120.0" height="120.0" rx="0.0" fill="#ffcd28" stroke="#d79b00" stroke-width="1"/>
+<rect x="660.0" y="300.0" width="120.0" height="60.0" rx="0.0" fill="#f8cecc" stroke="#b85450" stroke-width="1"/>
+<rect x="670.0" y="90.0" width="120.0" height="120.0" rx="0.0" fill="#ffcd28" stroke="#d79b00" stroke-width="1"/>
+<path d="M160.0,427.5 L160.0,330.0 L420.0,330.0" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arr)"/>
+<path d="M160.0,183.8 L160.0,330.0 L420.0,330.0" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arr)"/>
+<path d="M780.0,330.0 L920.0,330.0" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arr)"/>
+<path d="M540.0,330.0 L660.0,330.0" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="6 4"/>
+<path d="M474.6,210.0 L474.6,280.0 L480.0,280.0 L480.0,300.0" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arr)"/>
+<path d="M730.0,210.0 L730.1,299.0" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arr)"/>
+<text x="100.0" y="439.2" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Piezo-electric</text>
+<text x="100.0" y="453.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">sensors(Measure</text>
+<text x="100.0" y="468.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">area of impact)</text>
+<text x="100.0" y="146.4" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">IMU</text>
+<text x="100.0" y="160.8" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">MPU 6050</text>
+<text x="480.0" y="333.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Controller 1</text>
+<text x="980.0" y="326.4" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Oled screen</text>
+<text x="980.0" y="340.8" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">(Wave share)</text>
+<text x="470.0" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Power Supply</text>
+<text x="720.0" y="333.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Controller 2</text>
+<text x="600.0" y="301.4" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Wireless</text>
+<text x="600.0" y="315.8" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">connections.</text>
+<text x="600.0" y="351.4" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">ESP now</text>
+<text x="600.0" y="365.8" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">protocol</text>
+<text x="220.0" y="468.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">GPIO</text>
+<text x="220.0" y="138.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">I2C</text>
+<text x="850.0" y="318.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">SPI</text>
+<text x="730.0" y="153.6" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" text-anchor="middle">Power Supply</text>
+</svg>
