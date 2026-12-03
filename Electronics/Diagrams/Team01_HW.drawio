@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="hwblock" name="HW Block Diagram">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-5" edge="1" parent="1" source="8SeC75yrLmE8ub1qc6Te-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="69paULZaL_u2thzOm9QS-4">
+          <mxGeometry relative="1" x="-0.5556" as="geometry">
+            <mxPoint x="290" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;gradientColor=#b3b3b3;" value="Piezo-electric sensors&lt;div&gt;(Measure area of impact)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="120" x="40" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-8" edge="1" parent="1" source="69paULZaL_u2thzOm9QS-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="69paULZaL_u2thzOm9QS-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="69paULZaL_u2thzOm9QS-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#f5f5f5;strokeColor=#666666;gradientColor=#b3b3b3;" value="IMU&lt;br&gt;MPU 6050" vertex="1">
+          <mxGeometry height="120" width="120" x="40" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="69paULZaL_u2thzOm9QS-4" parent="1" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;gradientColor=#ea6b66;" value="Controller 1" vertex="1">
+          <mxGeometry height="60" width="120" x="420" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-6" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#dae8fc;strokeColor=#6c8ebf;gradientColor=#7ea6e0;" value="Oled screen&lt;br&gt;(Wave share)" vertex="1">
+          <mxGeometry height="120" width="120" x="920" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="69paULZaL_u2thzOm9QS-7" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffcd28;strokeColor=#d79b00;gradientColor=#ffa500;" value="Power Supply" vertex="1">
+          <mxGeometry height="120" width="120" x="410" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-13" edge="1" parent="1" source="8SeC75yrLmE8ub1qc6Te-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8SeC75yrLmE8ub1qc6Te-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-12" parent="1" style="whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;gradientColor=#ea6b66;" value="Controller 2" vertex="1">
+          <mxGeometry height="60" width="120" x="660" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Wireless connections." vertex="1">
+          <mxGeometry height="30" width="60" x="570" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="0h1Y5RxRj_XTMqwFXs1f-4" edge="1" parent="1" source="69paULZaL_u2thzOm9QS-4" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="8SeC75yrLmE8ub1qc6Te-12" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="430" y="270" as="sourcePoint" />
+            <mxPoint x="480" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8SeC75yrLmE8ub1qc6Te-10" edge="1" parent="1" source="69paULZaL_u2thzOm9QS-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="69paULZaL_u2thzOm9QS-4">
+          <mxGeometry relative="1" x="0.1556" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="280" />
+            </Array>
+            <mxPoint x="400" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0h1Y5RxRj_XTMqwFXs1f-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="ESP now protocol" vertex="1">
+          <mxGeometry height="30" width="60" x="570" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="G-sSAZWgb0P9QA12o1zB-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="GPIO" vertex="1">
+          <mxGeometry height="30" width="60" x="190" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="G-sSAZWgb0P9QA12o1zB-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="I2C" vertex="1">
+          <mxGeometry height="30" width="60" x="190" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="G-sSAZWgb0P9QA12o1zB-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="SPI" vertex="1">
+          <mxGeometry height="30" width="60" x="820" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="G-sSAZWgb0P9QA12o1zB-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffcd28;strokeColor=#d79b00;gradientColor=#ffa500;" value="Power Supply" vertex="1">
+          <mxGeometry height="120" width="120" x="670" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="G-sSAZWgb0P9QA12o1zB-5" edge="1" parent="1" source="G-sSAZWgb0P9QA12o1zB-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.584;entryY=-0.016;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="8SeC75yrLmE8ub1qc6Te-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
