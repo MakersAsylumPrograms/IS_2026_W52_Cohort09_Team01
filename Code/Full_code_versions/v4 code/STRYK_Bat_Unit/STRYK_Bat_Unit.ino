@@ -1,4 +1,5 @@
 // STRYK - BAT CODE v2.2 (works with the v2 wrist code, no wrist change needed)
+// Zone names: High blade / Above sweet / Sweet spot / Below sweet (no "middle")
 // New in v2.2 (app only, the wrist message is the same):
 //   swing time, swing path, shot type GUESS, follow-through, sweet spot speed,
 //   and misses are now sent to the app too.
@@ -64,8 +65,9 @@ const int MUX_Z = 34, MUX_S0 = 25, MUX_S1 = 26, MUX_S2 = 27;
 // Sensor centres in mm: from the left edge, and down from the sticker
 const int fsrX[8] = {28, 78, 43, 63, 43, 63, 28, 78};
 const int fsrY[8] = {22, 22, 95, 145, 195, 245, 318, 318};
-const char* const zoneName[8] = {"Top left", "Top right", "Upper mid", "Middle",
-                                 "Sweet spot", "Low middle", "Toe left", "Toe right"};
+// Max 11 letters each (wrist message limit). No "middle": that means a perfect shot.
+const char* const zoneName[8] = {"Top left", "Top right", "High blade", "Above sweet",
+                                 "Sweet spot", "Below sweet", "Toe left", "Toe right"};
 
 // ---------------- MESSAGE TO THE WRIST (must match the wrist code) ----------------
 enum { MSG_ALIVE, MSG_SHOT, MSG_MISS };
@@ -497,7 +499,9 @@ void sendWrist(Packet &p, int times) {
 void sendApp(const int peak[8], const float score[8], int best, float dps, float g, float rotation, int kmh, bool good) {
   if (!appConnected) return;
   // Same words the STRYK app already uses
-  const char* area = best < 2 ? "TOP" : best < 6 ? "MIDDLE" : "BOTTOM";
+  // One word per sensor row: TOP, HIGH, ABOVE (sweet spot), SWEET, BELOW (sweet spot), BOTTOM
+  const char* const areaName[8] = {"TOP", "TOP", "HIGH", "ABOVE", "SWEET", "BELOW", "BOTTOM", "BOTTOM"};
+  const char* area = areaName[best];
   int from = best < 2 ? 0 : best < 6 ? 2 : 6;
   int to = best < 2 ? 2 : best < 6 ? 6 : 8;
   float left = 0, right = 0;
