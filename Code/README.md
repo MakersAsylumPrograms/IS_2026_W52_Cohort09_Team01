@@ -1,27 +1,13 @@
 # STRYK code
 
-All Arduino code for STRYK. Each sketch is in its own folder so it opens straight in the Arduino IDE.
+All Arduino code for STRYK, in two folders.
 
-## Final versions
-
-| Folder | What it is |
+| Folder | What's inside |
 |---|---|
-| `v1 code` | First version of the bat and wrist code. |
-| `v2 code` | `Bat_Final.ino` (ESP32 WROOM in the bat) and `Wrist_Final.ino` (XIAO ESP32C3 on the wrist). The bat reads the FSRs and IMU and sends each shot to the wrist over ESP-NOW and to the app over Bluetooth. |
-| `v3 code` | Bat code v2.1 and wristband code v2, the latest versions. Same idea as v2 with better IMU handling, miss detection and self-checks. |
+| [`Full_code_versions`](Full_code_versions) | The complete bat + wrist code: `v1 code`, `v2 code` and `v3 code` (LATEST, use this one). |
+| [`Testing_code`](Testing_code) | Small test sketches for each part (FSRs, IMU, OLED, I2C scanner). The newest are marked NEW in its README. |
 
-## Test code
-
-| Folder | What it does |
-|---|---|
-| `FSR_and_IMU_testing_code` | Whole-bat test on the ESP32: prints all 8 FSR readings and which are pressed, finds the IMU (address 0x6A/0x6B, chip ID 0x6B) and prints total turn speed (deg/s) and gravity (g). Says if the IMU is missing or lost. |
-| `IMU_register_testing_code` | IMU only: sets +/-16 g and +/-4000 deg/s and prints acceleration and rotation on all 3 axes every 2 seconds. |
-| `OLED_wrist_display_testing_code` | Wrist display test with fake data: cycles through 9 made-up shots on the SH1106 OLED (rating, zone, face, speed bar and a blinking hit spot on a small bat). No sensors needed. |
-| `FSR_testing_code` | Tests the force sensors on their own. |
-| `7semi_IMU_testing_code` | Tests the 7Semi IMU board. |
-| `LSM6DSV16X_testing_code` | Tests an LSM6DSV16X IMU. |
-| `MPU6050_testing_code` | Tests the MPU6050 IMU we tried first. |
-| `I2C_scanner_code` | Lists the address of every I2C device connected, to check the IMU and OLED are wired. |
+Each folder has its own README explaining every file.
 
 ## Wiring
 
