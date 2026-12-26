@@ -1,6 +1,8 @@
 # STRYK Schematic v4 (Team01)
 
-![STRYK Schematic v4](Team01_STRYK_Schematic_v4.png)
+![STRYK circuit from Cirkit Designer](Team01_STRYK_Circuit_CirkitDesigner.png)
+
+Drawn in Cirkit Designer (project "STRYK final").
 
 This schematic matches the latest code in `Code/Full_code_versions/v4 code`:
 **bat code v2.2** and **wrist code v2**. If the wiring and the code ever disagree, the pin numbers in the code are the ones that run.
@@ -9,17 +11,14 @@ This schematic matches the latest code in `Code/Full_code_versions/v4 code`:
 
 | File | What it is |
 |---|---|
-| `Team01_STRYK_Schematic_v4.png` | The schematic as an image (for the wiki and quick viewing) |
-| `Team01_STRYK_Schematic_v4.pdf` | Same drawing as a PDF (for printing, zooms without blurring) |
-| `Team01_STRYK_Schematic_v4.svg` | Same drawing as an editable vector file |
+| `Team01_STRYK_Circuit_CirkitDesigner.png` | The full circuit exported from our Cirkit Designer project "STRYK final" |
 | `README.md` | This file |
 
 ## What changed from v3
 
-- **IMU:** the MPU6050 is replaced by the **7Semi 6 axis IMU** at I2C address **0x6B**. Same pins: SDA on GPIO21, SCL on GPIO22, power from 3V3.
+- **IMU:** the MPU6050 is replaced by the **7Semi LSM6DSV 6 axis IMU** at I2C address **0x6B** (a custom part in Cirkit with 4 pins: SCL, SDA, 3V3, GND). SDA on GPIO21, SCL on GPIO22, power from 3V3.
 - **Wrist display:** the 1.69in SPI LCD is replaced by a **1.3in SH1106 OLED (128×64)** on I2C. It needs only 4 wires: VCC, GND, SDA, SCL.
-- **New section:** "How the parts talk" shows the wireless links (ESP-NOW and Bluetooth), which no wire diagram shows.
-- **New table:** which FSR sits on which pin and which part of the bat.
+- **New in this README:** the wireless links (ESP-NOW and Bluetooth), which no wire diagram shows, and a table of which FSR sits on which pin and which part of the bat.
 
 ---
 
@@ -33,7 +32,7 @@ The bat unit sits on the back of the bat. It finds **where** the ball hit and **
 | ESP32 WROOM 32D (38 pin dev board) | The brain. Reads all sensors, works out the shot, sends it out wirelessly |
 | 8 × FSR (force sensitive resistor) | Stuck on the back of the blade. Pressed harder = lower resistance |
 | 8 × 10kΩ resistor | One per FSR, from the signal pin to GND |
-| 7Semi IMU (accelerometer + gyroscope) | Measures how fast the bat turns, which gives the swing speed |
+| 7Semi LSM6DSV IMU (accelerometer + gyroscope) | Measures how fast the bat turns, which gives the swing speed |
 | Battery holder with a Li-ion cell, 5V USB out | Powers the ESP32 through its USB port |
 
 ### How the FSRs are wired
