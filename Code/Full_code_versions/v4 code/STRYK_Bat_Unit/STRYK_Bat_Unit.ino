@@ -43,12 +43,12 @@ const float MIN_MISS_DPS = 900;      // swing this fast with no hit = missed
 const int   MISS_WAIT_MS = 700;      // wait this long before saying "missed", in case it was the backlift
 const int   PRESS_MS = 80;           // held longer than this = a hand pressing, not a ball
 const uint8_t SET_ID = 1;            // same number in the wrist code. Change both if two sets are nearby
-const float FAST_KMH = 35;           // sweet spot speed needed for the best ratings (was 60 with the old 0.60 m)
+const float FAST_KMH = 24;           // sweet spot speed needed for the best ratings (same as the app's good speed)
 // v2.2 extras. All guesses from the IMU, change them if they look wrong:
 const int   ACROSS_SIGN = 1;        // if pulls show as CUT (or cuts as PULL), change to -1. Left handers: -1
 const float ACROSS_DEG = 40;        // swing tilted more than this = across the line (pull or cut)
 const float STRAIGHT_DEG = 20;      // tilted less than this = straight
-const float DEFENCE_KMH = 20;       // slower than this at the sweet spot = defence
+const float DEFENCE_KMH = 12;       // slower than this at the sweet spot = defence (half the good speed, a guess)
 const float FULL_FINISH_DEG = 90;   // bat turned more than this after the hit = full follow-through
 const int   FOLLOW_MS = 500;        // how long after the hit to watch the follow-through
 
