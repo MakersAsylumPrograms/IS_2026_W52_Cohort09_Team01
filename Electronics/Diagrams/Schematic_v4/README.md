@@ -51,18 +51,16 @@ Each FSR and its 10kΩ resistor make a **voltage divider**:
 - The code counts a reading above **1500** (`HIT_LEVEL`) as a hit.
 
 ### FSR map
-| FSR | ESP32 pin | Place on the bat | Read as |
-|---|---|---|---|
-| FSR1 | GPIO36 (VP) | Top left | Analog |
-| FSR2 | GPIO39 (VN) | Top right | Analog |
-| FSR3 | GPIO34 | High on the blade | Analog |
-| FSR4 | GPIO35 | Above the sweet spot | Analog |
-| FSR5 | GPIO32 | Sweet spot (195 mm from the sticker) | Analog |
-| FSR6 | GPIO33 | Below the sweet spot | Analog |
-| FSR7 | GPIO25 | Toe left | Hit / no hit |
-| FSR8 | GPIO26 | Toe right | Hit / no hit |
-
-**Why FSR7 and FSR8 are only hit / no hit:** GPIO25 and GPIO26 are ADC2 pins. On the ESP32, ADC2 can't read analog while the radio (ESP-NOW or Bluetooth) is on. The code reads them as digital pins instead.
+| FSR | ESP32 pin | Place on the bat |
+|---|---|---|
+| FSR1 | GPIO36 (VP) | Top left |
+| FSR2 | GPIO39 (VN) | Top right |
+| FSR3 | GPIO34 | High on the blade |
+| FSR4 | GPIO35 | Above the sweet spot |
+| FSR5 | GPIO32 | Sweet spot (195 mm from the sticker) |
+| FSR6 | GPIO33 | Below the sweet spot |
+| FSR7 | GPIO25 | Toe left |
+| FSR8 | GPIO26 | Toe right |
 
 ### How the IMU is wired
 | IMU pin | ESP32 pin |
