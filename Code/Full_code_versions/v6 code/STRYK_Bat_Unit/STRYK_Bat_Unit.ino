@@ -1,5 +1,6 @@
 // STRYK - BAT CODE v2.4 (works with wrist code v2 and v3, no wrist change needed)
-// New in v2.4: sends the swing direction ("side" and "turn") so the app can learn shot types.
+// New in v2.4: sends the swing direction ("side" and "turn") so the app can learn shot types,
+//   and sends the wrist's exact rating ("r") and zone ("z") so the app always says the same thing.
 // New in v2.3: rating uses the same rule as the app, so a shot at good speed (24 km/h+) is never WEAK.
 // Zone names: High blade / Above sweet / Sweet spot / Below sweet (no "middle")
 // New in v2.2 (app only, the wrist message is the same):
@@ -498,7 +499,9 @@ void sendWrist(Packet &p, int times) {
 
 // "score" is force added up over the hit, so two sensors that both max out
 // can still be told apart.
-void sendApp(const int peak[8], const float score[8], int best, float dps, float g, float rotation, int kmh, bool good) {
+// r = rating shown on the wrist (0 PERFECT, 1 GOOD, 2 OKAY, 3 WEAK)
+// z = zone shown on the wrist: 0-7 = zoneName[], 8 = Top centre, 9 = Toe centre
+void sendApp(const int peak[8], const float score[8], int best, float dps, float g, float rotation, int kmh, bool good, int r, int z) {
   if (!appConnected) return;
   // Same words the STRYK app already uses
   // One word per sensor row: TOP, HIGH, ABOVE (sweet spot), SWEET, BELOW (sweet spot), BOTTOM
@@ -533,10 +536,10 @@ void sendApp(const int peak[8], const float score[8], int best, float dps, float
     angleText[0] = 0;
     if (attempt < 2) snprintf(angleText, sizeof(angleText), "\"bat_angle_deg\":%d,", angle);
     len = snprintf(json, sizeof(json),
-      "{\"shot\":%u,\"speed_kmh\":%d,\"gyro_peak_dps\":%d,\"accel_peak_g\":%.1f,%s"
+      "{\"shot\":%u,\"r\":%d,\"z\":%d,\"speed_kmh\":%d,\"gyro_peak_dps\":%d,\"accel_peak_g\":%.1f,%s"
       "\"rotation_deg\":%d,\"fsr\":[%d,%d,%d,%d,%d,%d,%d,%d],"
       "\"where\":\"%s %s\",\"lean\":\"%s\",\"good\":%s}",
-      shotCount, kmh, (int)dps, g, angleText, (int)rotation,
+      shotCount, r, z, kmh, (int)dps, g, angleText, (int)rotation,
       f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7],
       area, side, lean, good ? "true" : "false");
     if (len <= room) break;
@@ -728,14 +731,15 @@ bool handleHit(const int peak[8], const float score[8], unsigned long hitUs) {
   p.kmh = haveSpeed ? (uint16_t)(kmh + 0.5) : NO_SPEED;
   p.rating = rateShot(best, swingKmh);
   const char* zone = zoneName[best];
-  if (best < 2 && min(peak[0], peak[1]) > TOUCH_LEVEL) zone = "Top centre";
-  if (best > 5 && min(peak[6], peak[7]) > TOUCH_LEVEL) zone = "Toe centre";
+  int zoneId = best;
+  if (best < 2 && min(peak[0], peak[1]) > TOUCH_LEVEL) { zone = "Top centre"; zoneId = 8; }
+  if (best > 5 && min(peak[6], peak[7]) > TOUCH_LEVEL) { zone = "Toe centre"; zoneId = 9; }
   strncpy(p.zone, zone, sizeof(p.zone) - 1);
 
   shotCount++;
   sendWrist(p, 3);
   bool good = p.rating <= GOOD && swingKmh >= FAST_KMH;   // the app's "good" needs speed too
-  sendApp(peak, score, best, dps, g, rotation, (int)(kmh + 0.5), good);
+  sendApp(peak, score, best, dps, g, rotation, (int)(kmh + 0.5), good, p.rating, zoneId);
   if (haveSpeed) {                           // extras follow once the follow-through is done
     swingShape(oldest, hitUs, dps, followSwingMs, followPathDeg, followSide);
     followShot = shotCount;
