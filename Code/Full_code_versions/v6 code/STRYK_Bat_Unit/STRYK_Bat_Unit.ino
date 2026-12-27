@@ -1,7 +1,9 @@
-// STRYK - BAT CODE v2.5 (works with wrist code v2 and v3, no wrist change needed)
-// New in v2.5: speed calibrated with slow-motion video of 5 drives (27 Dec 2026). It now counts the hands
-//   and arms moving too, so speeds read 1.6x higher than before. Good speed is now 38 km/h (was 24),
-//   which is the same swing as before. "c":1 tells the app that these are calibrated speeds.
+// STRYK - BAT CODE v2.6 (works with wrist code v2 and v3, no wrist change needed)
+// New in v2.6: final speed calibration (27 Dec 2026). 5 drives were filmed in slow motion and compared with
+//   what the bat showed. Real speed = 2.1x the old reading in 4 of them (1.97 to 2.17), the 5th was 3.2x and
+//   was left out. v2.5 only had the 1.6x that comes from the hands moving. It is an estimate, drives only.
+//   Good speed is now 50 km/h (24 before calibration), which is the same swing as before.
+//   "c":2 tells the app which calibration these speeds use.
 // New in v2.4: sends the swing direction ("side" and "turn") so the app can learn shot types,
 //   and sends the wrist's exact rating ("r") and zone ("z") so the app always says the same thing.
 // New in v2.3: rating uses the same rule as the app, so a shot at good speed is never WEAK.
@@ -42,7 +44,7 @@
 // towards the camera is ignored). It is longer than bottom hand to sweet spot (0.35) because the hands move too.
 const float RADIUS_M = 0.56;
 const int   SWEET_Y_MM = 195;        // sweet spot, mm down from the sticker (same as fsrY for FSR5)
-const float SPEED_SCALE = 1.0;       // fine tune: real speed / shown speed
+const float SPEED_SCALE = 1.31;      // from the video too: real speed / what the sensor and RADIUS_M give (2.1 / 1.6)
 const int   BLADE_AXIS = 1;          // 0 = off, 1/2/3 = IMU x/y/z runs along the blade (ignores wrist twist)
 const int   HIT_LEVEL = 1500;        // FSR reading that counts as a ball hit
 const int   TOUCH_LEVEL = 800;       // sensor also counts as touched above this
@@ -52,12 +54,12 @@ const float MIN_MISS_DPS = 900;      // swing this fast with no hit = missed
 const int   MISS_WAIT_MS = 700;      // wait this long before saying "missed", in case it was the backlift
 const int   PRESS_MS = 80;           // held longer than this = a hand pressing, not a ball
 const uint8_t SET_ID = 1;            // same number in the wrist code. Change both if two sets are nearby
-const float FAST_KMH = 38;           // sweet spot speed needed for the best ratings (same as the app's good speed)
+const float FAST_KMH = 50;           // sweet spot speed needed for the best ratings (same as the app's good speed)
 // v2.2 extras. All guesses from the IMU, change them if they look wrong:
 const int   ACROSS_SIGN = 1;        // if pulls show as CUT (or cuts as PULL), change to -1. Left handers: -1
 const float ACROSS_DEG = 40;        // swing tilted more than this = across the line (pull or cut)
 const float STRAIGHT_DEG = 20;      // tilted less than this = straight
-const float DEFENCE_KMH = 19;       // slower than this at the sweet spot = defence (half the good speed, a guess)
+const float DEFENCE_KMH = 25;       // slower than this at the sweet spot = defence (half the good speed, a guess)
 const float FULL_FINISH_DEG = 90;   // bat turned more than this after the hit = full follow-through
 const int   FOLLOW_MS = 500;        // how long after the hit to watch the follow-through
 
@@ -542,7 +544,7 @@ void sendApp(const int peak[8], const float score[8], int best, float dps, float
     angleText[0] = 0;
     if (attempt < 2) snprintf(angleText, sizeof(angleText), "\"bat_angle_deg\":%d,", angle);
     len = snprintf(json, sizeof(json),
-      "{\"shot\":%u,\"c\":1,\"r\":%d,\"z\":%d,\"speed_kmh\":%d,\"gyro_peak_dps\":%d,\"accel_peak_g\":%.1f,%s"
+      "{\"shot\":%u,\"c\":2,\"r\":%d,\"z\":%d,\"speed_kmh\":%d,\"gyro_peak_dps\":%d,\"accel_peak_g\":%.1f,%s"
       "\"rotation_deg\":%d,\"fsr\":[%d,%d,%d,%d,%d,%d,%d,%d],"
       "\"where\":\"%s %s\",\"lean\":\"%s\",\"good\":%s}",
       shotCount, r, z, kmh, (int)dps, g, angleText, (int)rotation,
@@ -653,7 +655,7 @@ void finishFollow() {
   if (followSwingMs >= 0) n += snprintf(part + n, sizeof(part) - n, ",\"swing_ms\":%d", followSwingMs);
   if (followPathDeg >= 0) n += snprintf(part + n, sizeof(part) - n, ",\"path\":\"%s\",\"path_deg\":%d",
                                         pathName(followPathDeg), followPathDeg);
-  int len = snprintf(json, sizeof(json), "{\"shot\":%u,\"c\":1,\"sweet_kmh\":%d%s,\"guess\":\"%s\",\"follow\":\"%s\",\"follow_deg\":%d}",
+  int len = snprintf(json, sizeof(json), "{\"shot\":%u,\"c\":2,\"sweet_kmh\":%d%s,\"guess\":\"%s\",\"follow\":\"%s\",\"follow_deg\":%d}",
                      followShot, followKmh, part, guess, finish, (int)turned);
   shotChar->setValue((uint8_t*)json, len);
   shotChar->notify();
@@ -769,7 +771,7 @@ void sendMiss(float dps) {
   missCount++;
   if (appConnected) {                        // v2.2: the app counts misses too
     char json[60];
-    int len = snprintf(json, sizeof(json), "{\"miss\":%u,\"c\":1,\"sweet_kmh\":%u}", missCount, p.kmh);
+    int len = snprintf(json, sizeof(json), "{\"miss\":%u,\"c\":2,\"sweet_kmh\":%u}", missCount, p.kmh);
     shotChar->setValue((uint8_t*)json, len);
     shotChar->notify();
   }
