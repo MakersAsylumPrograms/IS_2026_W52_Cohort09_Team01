@@ -1,4 +1,5 @@
-// STRYK - BAT CODE v2.2 (works with the v2 wrist code, no wrist change needed)
+// STRYK - BAT CODE v2.3 (works with wrist code v2 and v3, no wrist change needed)
+// New in v2.3: rating uses the same rule as the app, so a shot at good speed (24 km/h+) is never WEAK.
 // Zone names: High blade / Above sweet / Sweet spot / Below sweet (no "middle")
 // New in v2.2 (app only, the wrist message is the same):
 //   swing time, swing path, shot type GUESS, follow-through, sweet spot speed,
@@ -642,12 +643,15 @@ void finishFollow() {
   shotChar->notify();
 }
 
+// Same rule as the app:  sweet spot: fast = PERFECT, slow = GOOD
+//                        next to it (high blade, above, below): fast = GOOD, slow = OKAY
+//                        top or toe: fast = OKAY, slow = WEAK
+// So a shot at good speed (FAST_KMH) is never WEAK.
 int rateShot(int sensor, float kmh) {      // sensor is 0-7
   bool fast = kmh >= FAST_KMH;
-  if (sensor == 4) return fast ? PERFECT : GOOD;                  // sweet spot
-  if (sensor == 3 || sensor == 5) return fast ? GOOD : OKAY;      // next to it
-  if (sensor == 2) return OKAY;
-  return WEAK;                                                    // top and toe
+  if (sensor == 4) return fast ? PERFECT : GOOD;                               // sweet spot
+  if (sensor == 2 || sensor == 3 || sensor == 5) return fast ? GOOD : OKAY;    // next to it
+  return fast ? OKAY : WEAK;                                                   // top and toe
 }
 
 // Returns true if it was a real shot. hitUs is when the ball touched.
